@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskManager — Daily Study Plan</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mode="popup">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="TaskManager" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-name">TaskManager</span>
+          <span class="brand-subtitle">Study a little every day.</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-focus-toggle" class="icon-btn" title="Focus timer" aria-label="Toggle focus timer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M9 2h6"/></svg>
+        </button>
+        <a id="btn-open-web" href="https://day-by-day-study-tracker.lovable.app/" target="_blank" rel="noopener noreferrer" class="icon-btn" title="Open Study plan web app" aria-label="Open Study plan web app">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </a>
+        <button id="btn-open-dashboard" class="icon-btn" title="Open full view" aria-label="Open full dashboard view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+        <button id="btn-theme" class="icon-btn" title="Toggle theme" aria-label="Toggle dark or light theme">
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" title="Settings" aria-label="Open settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tasks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Tasks</span>
+          <span class="tab-count" id="count-tasks">0</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="notes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Notes</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="reading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span>Reading</span>
+          <span class="tab-count" id="count-reading">0</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <span>History</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div id="focus-bar" class="focus-bar" aria-live="polite">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="focus-time" id="focus-display">25:00</span>
+        <div class="focus-presets">
+          <button class="focus-preset-btn active" data-mins="25">25m</button>
+          <button class="focus-preset-btn" data-mins="15">15m</button>
+          <button class="focus-preset-btn" data-mins="5">5m</button>
+        </div>
+      </div>
+      <div class="focus-controls">
+        <button id="focus-start" class="btn btn-primary btn-xs">Start</button>
+        <button id="focus-reset" class="btn btn-outline btn-xs">Reset</button>
+      </div>
+    </div>
+
+    <!-- TASKS VIEW -->
+    <section id="view-tasks" class="view-panel active" role="tabpanel">
+      <div class="day-strip">
+        <div class="day-nav">
+          <button id="btn-prev-day" class="icon-btn" title="Previous day" aria-label="Previous day">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="date-picker-wrap">
+            <button type="button" class="date-label-btn" id="date-label-text">Today</button>
+            <input type="date" id="date-picker" class="hidden-date-input" aria-label="Pick study date" />
+          </div>
+          <button id="btn-next-day" class="icon-btn" title="Next day" aria-label="Next day">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div class="day-meta-right">
+          <button id="btn-jump-today" class="btn btn-outline btn-xs" style="display:none">Today</button>
+          <span class="streak-badge" id="streak-pill" title="Consecutive days with completed tasks">0 day streak</span>
+        </div>
+      </div>
+
+      <div class="card progress-card">
+        <div class="progress-top">
+          <span class="progress-text" id="progress-label"><strong>0 of 0</strong> completed</span>
+          <span class="progress-text" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <form id="task-form" class="card task-composer">
+        <div class="composer-row">
+          <input id="task-title-input" class="input" type="text" placeholder="Plan a study task for this day..." maxlength="160" autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+        <div class="composer-meta">
+          <select id="task-subject-select" class="select select-sm" aria-label="Subject"></select>
+          <select id="task-priority-select" class="select select-sm" aria-label="Priority" style="max-width:98px;">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <input id="task-estimate-input" class="input input-sm estimate-input" type="number" min="5" max="480" step="5" placeholder="Min" aria-label="Estimated minutes" />
+        </div>
+      </form>
+
+      <div class="list-toolbar">
+        <div class="pill-row" id="task-filter-pills">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="active">Active</button>
+          <button class="filter-pill" data-filter="done">Done</button>
+        </div>
+        <button id="btn-clear-done" class="btn btn-ghost btn-xs" style="display:none">Clear done</button>
+      </div>
+
+      <div id="task-list" class="task-list"></div>
+    </section>
+
+    <!-- NOTES VIEW -->
+    <section id="view-notes" class="view-panel" role="tabpanel">
+      <div class="notes-layout">
+        <div class="notes-sidebar">
+          <div class="subject-pills" id="subject-pills"></div>
+          <form id="new-subject-form" class="new-subject-row">
+            <input id="new-subject-name" class="input input-sm" type="text" placeholder="Subject name..." maxlength="32" />
+            <button type="submit" class="btn btn-primary btn-xs">Add</button>
+            <button type="button" id="btn-cancel-subject" class="btn btn-ghost btn-xs">Cancel</button>
+          </form>
+          <div class="note-list-bar">
+            <input id="note-search-input" class="input input-sm" type="search" placeholder="Search notes..." />
+            <button id="btn-new-note" class="btn btn-primary btn-sm">+ Note</button>
+          </div>
+          <div id="note-list-items" class="note-list-items"></div>
+        </div>
+
+        <div class="card card-pad note-editor" id="note-editor-card">
+          <div class="note-editor-head">
+            <input id="note-title-input" class="note-title-input" type="text" placeholder="Note title..." maxlength="120" />
+            <button id="btn-delete-note" class="icon-btn danger" title="Delete note" aria-label="Delete note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+          </div>
+          <div class="note-editor-meta">
+            <select id="note-subject-select" class="select select-sm" style="max-width:150px;" aria-label="Note subject"></select>
+            <span class="saved-indicator" id="note-saved-status">Saved</span>
+          </div>
+          <textarea id="note-content-input" class="textarea note-textarea" placeholder="Write key takeaways, formulas, summaries, or questions for this subject..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- READING VIEW -->
+    <section id="view-reading" class="view-panel" role="tabpanel">
+      <div class="reading-hero-action">
+        <button id="btn-save-tab" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/></svg>
+          <span>Save current tab</span>
+        </button>
+        <button id="btn-toggle-reading-form" class="btn btn-outline">+ Add link</button>
+      </div>
+
+      <form id="reading-form" class="card reading-add-form">
+        <input id="reading-url-input" class="input input-sm" type="text" placeholder="https://example.com/article" required />
+        <input id="reading-title-input" class="input input-sm" type="text" placeholder="Title (optional)" maxlength="140" />
+        <div class="composer-row">
+          <select id="reading-subject-select" class="select select-sm" aria-label="Subject"></select>
+          <input id="reading-note-input" class="input input-sm" type="text" placeholder="Short note (optional)" maxlength="120" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:6px;">
+          <button type="button" id="btn-cancel-reading" class="btn btn-ghost btn-xs">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-xs">Save link</button>
+        </div>
+      </form>
+
+      <div class="list-toolbar">
+        <div class="pill-row" id="reading-filter-pills">
+          <button class="filter-pill active" data-filter="unread">Unread</button>
+          <button class="filter-pill" data-filter="read">Read</button>
+          <button class="filter-pill" data-filter="all">All</button>
+        </div>
+        <input id="reading-search-input" class="input input-sm" type="search" placeholder="Filter..." style="max-width:130px;" />
+      </div>
+
+      <div id="reading-list" class="reading-list"></div>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section id="view-history" class="view-panel" role="tabpanel">
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <div class="stat-value" id="stat-tasks-done">0</div>
+          <div class="stat-label">Tasks done</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-value" id="stat-items-read">0</div>
+          <div class="stat-label">Links read</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-label">Day streak</div>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <h3 class="section-title">
+          <span>Last 7 days</span>
+          <span style="font-weight:500;color:var(--muted);" id="chart-total-label">0 completed</span>
+        </h3>
+        <div class="bar-chart" id="weekly-chart"></div>
+      </div>
+
+      <div class="list-toolbar">
+        <div class="pill-row" id="history-filter-pills">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="task">Tasks</button>
+          <button class="filter-pill" data-filter="note">Notes</button>
+          <button class="filter-pill" data-filter="reading">Reading</button>
+        </div>
+      </div>
+
+      <div id="history-timeline"></div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="settings-title">Settings</h2>
+        <button id="btn-close-settings" class="icon-btn" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Dark mode</div>
+            <div class="setting-desc">Switch between ice-blue light and deep navy dark.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setting-dark-mode" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Daily study reminder</div>
+            <div class="setting-desc">Get a browser notification each day.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setting-reminder-enabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <label for="setting-reminder-time" class="setting-desc">Reminder time</label>
+          <input id="setting-reminder-time" type="time" class="input input-sm" style="width:110px;" value="09:00" />
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div>
+          <div class="setting-label" style="margin-bottom:6px;">Backup &amp; restore</div>
+          <div class="setting-btn-row">
+            <button id="btn-export-data" class="btn btn-outline btn-sm">Export JSON</button>
+            <button id="btn-import-data" class="btn btn-outline btn-sm">Import JSON</button>
+            <input id="import-file-input" type="file" accept="application/json" class="sr-only" />
+          </div>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Reset all data</div>
+            <div class="setting-desc">Restore starter tasks and clear history.</div>
+          </div>
+          <button id="btn-reset-data" class="btn btn-danger-outline btn-xs">Reset</button>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Web companion</div>
+            <div class="setting-desc">day-by-day-study-tracker.lovable.app</div>
+          </div>
+          <a href="https://day-by-day-study-tracker.lovable.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-xs">Open</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-message"></span>
+    <button id="toast-action" class="toast-action" style="display:none"></button>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
